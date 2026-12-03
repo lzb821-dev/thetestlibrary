@@ -1,5 +1,0 @@
-# Canonicalize host + scheme to https://thetestlibrary.app
-# Cloudflare Pages reads this file at the edge, before the .html normalization.
-https://www.thetestlibrary.app/*  https://thetestlibrary.app/:splat  301
-http://www.thetestlibrary.app/*   https://thetestlibrary.app/:splat  301
-http://thetestlibrary.app/*       https://thetestlibrary.app/:splat  301

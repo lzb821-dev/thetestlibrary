@@ -15,6 +15,7 @@ node scripts/generate-share-pages.js
 # 4. 注入类：重新给所有 HTML 补 head 标记（顺序不能颠倒）
 node scripts/inject-head-links.js    # favicon + PWA manifest 链接
 node scripts/generate-jsonld.js      # JSON-LD 结构化数据
+node scripts/inject-canonical.js     # canonical + og:url 统一到无 .html 规范网址
 
 # 5. sitemap 与 ads.txt（从 data.js 自动读清单）
 node scripts/generate-sitemap.js
@@ -31,3 +32,4 @@ python scripts/generate-icons.py
 - **图标**：`generate-icons.py` 用 PIL 几何绘制 T 标志，无字体依赖，4x 超采样。生成 7 个文件（favicon.ico + 4 PNG + 2 PWA icon）。
 - **JSON-LD**：首页 WebSite+ItemList，其他页 WebPage+BreadcrumbList。全部 46 页已验证可解析。
 - **统计与广告 ID**：集中在 `assets/js/site.config.js`，填写后无需重新生成页面（analytics.js 运行时读取）。填 AdSense ID 后需重跑 `generate-ads-txt.js`。
+- **规范网址**：canonical / og:url / sitemap 全部指向 `https://thetestlibrary.app` 的无 `.html` 版本（Cloudflare Pages 会把 `.html` 307 到无后缀）。分享页生成器已内置 canonical 和 og:url；根页面靠 `inject-canonical.js` 注入。`test.html?id=xxx` 由 `app.js` 按 id 动态设置 canonical。**不要**用 `_redirects` 做 www/http 跳转——Cloudflare 只允许相对路径，绝对 URL 会导致整个构建失败（错误 100324）；host/scheme 规范化要在 Cloudflare 后台 Redirect Rules 配置。

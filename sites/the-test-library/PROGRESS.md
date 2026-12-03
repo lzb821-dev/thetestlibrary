@@ -1,7 +1,7 @@
 # The Test Library · 建站进度
 
 > 创建时间：2026-11-24 17:23
-> 最近更新：2026-12-03 09:57
+> 最近更新：2026-12-03 10:11
 > 总体进度：9/14 步已完成（64%）
 > 当前步骤：第 12 步「变现申请与收款配置」· 未开始
 
@@ -39,8 +39,8 @@
 
 ## 当前焦点与阻塞
 
-- 正在做：GSC 索引问题已代码层修复（规范域名+canonical+sitemap），待重新提交 sitemap 验证；等 AdSense 申请窗口
-- 阻塞点：需用户在 GSC 重新提交 sitemap 并点验证修复；AdSense 需养站窗口；Bing 导入待用户操作
+- 正在做：GSC 索引问题已修复上线（canonical+sitemap 规范网址），待用户重新提交 sitemap 验证修复；等 AdSense 窗口
+- 阻塞点：需用户在 GSC 重新提交 sitemap 并验证修复；www/http 变体未做服务器级跳转（靠 canonical 兜底，可选在 CF 后台加 Redirect Rules）；AdSense 待申请
 
 ## 后续更新计划
 
@@ -60,8 +60,6 @@
 
 ## 变更记录
 
-- 2026-11-24 17:24 新增后续计划「B 方向：双人实时判定测试开发」
-- 2026-11-24 17:24 新增后续计划「C 方向：Aura Score 内容栏目」
 - 2026-11-24 17:24 更新当前焦点与阻塞信息
 - 2026-11-24 17:39 步骤 3「原型与页面结构」，更新关键产出，更新备注
 - 2026-11-24 17:40 步骤 6「代码仓库与部署密钥」，更新关键产出
@@ -110,3 +108,5 @@
 - 2026-11-25 12:26 更新当前焦点与阻塞信息
 - 2026-12-03 09:57 修复 GSC 2026-12-03 报出的四类索引问题（自动重定向19/重复网页8/已发现未索引45/已抓取未索引3）。根因：http/https × www/非www 四种变体全返200互不跳转，.html 版307到无后缀版，且全站无 canonical。修复：①_redirects 将 www/http 301 到规范域名；②generate-sitemap.js 输出无 .html URL（54条）；③inject-canonical.js 给46页注入 canonical + og:url 去后缀，分享页生成器内置；④app.js 按 test?id 动态设 canonical。待用户 GSC 重新提交 sitemap 并验证修复。
 - 2026-12-03 09:57 更新当前焦点与阻塞信息
+- 2026-12-03 10:11 GSC 索引问题修复上线验证通过：sitemap 54 条全为无 .html 规范网址；46 页 canonical + og:url 已生效；分享页 canonical 正确；.html 版仍 307 到无后缀（正常）。关键教训：Cloudflare _redirects 不接受绝对 URL（错误 100324），会导致整个构建失败；host/scheme 规范化需改用 Cloudflare 后台 Redirect Rules 或靠 canonical 解决。用户需去 GSC 重新提交 sitemap 并点『验证修复』。
+- 2026-12-03 10:11 更新当前焦点与阻塞信息

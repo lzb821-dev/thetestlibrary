@@ -50,6 +50,7 @@ function head({ title, description, image, url, page = "share" }) {
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="${esc(url)}">
+  <link rel="canonical" href="${esc(url)}" data-canonical>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -101,7 +102,7 @@ function resultPage(test, verdictId) {
   const title = `${v.label} — ${test.name} | The Test Library`;
   const description = `${v.headline} ${test.share.prompt}`;
   const image = `${SITE}/assets/og/${slug}.png`;
-  const url = `${SITE}/share/${slug}.html`;
+  const url = `${SITE}/share/${slug}`;
 
   return `${head({ title, description, image, url })}
 ${header()}
@@ -144,7 +145,7 @@ function coverPage(test) {
   const title = `${test.name} — The Test Library`;
   const description = test.tagline + " " + test.hook;
   const image = `${SITE}/assets/og/${slug}.png`;
-  const url = `${SITE}/share/${slug}.html`;
+  const url = `${SITE}/share/${slug}`;
 
   return `${head({ title, description, image, url })}
 ${header()}
@@ -185,7 +186,7 @@ function duoPage(verdictId) {
   const title = `${v.label} — Green or Red | The Test Library`;
   const description = `${v.headline} ${DUO.share.prompt}`;
   const image = `${SITE}/assets/og/duo-${verdictId}.png`;
-  const url = `${SITE}/share/duo-${verdictId}.html`;
+  const url = `${SITE}/share/duo-${verdictId}`;
 
   return `${head({ title, description, image, url, page: "duo-share" })}
 ${header()}
@@ -222,7 +223,7 @@ function auraPage(tier) {
   const title = `${tier.label} — Aura Score | The Test Library`;
   const description = `${tier.headline} ${tier.description}`;
   const image = `${SITE}/assets/og/aura-${tier.id}.png`;
-  const url = `${SITE}/share/aura-${tier.id}.html`;
+  const url = `${SITE}/share/aura-${tier.id}`;
 
   return `${head({ title, description, image, url, page: "aura-share" })}
 ${header()}

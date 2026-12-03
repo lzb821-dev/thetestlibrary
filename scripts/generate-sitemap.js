@@ -14,6 +14,11 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://thetestlibrary.app";
 const TODAY = new Date().toISOString().slice(0, 10);
 
+// Cloudflare Pages serves both /about.html and /about (the latter via a 307
+// from the former). Canonical URLs omit the .html suffix so the sitemap
+// declares exactly what search engines should index — no redirect, no dupes.
+const canon = (p) => p.replace(/\.html(?=$|\?)/, "") || "/";
+
 // Load data.js in a sandbox, same pattern as the other generators.
 const dataCode = fs.readFileSync(path.join(ROOT, "assets/js/data.js"), "utf8")
   + "\nglobalThis.__TESTS = TESTS; globalThis.__VERDICTS = VERDICTS; globalThis.__AURA_TIERS = AURA_TIERS;";
@@ -68,7 +73,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${unique.map(([p, freq, pri]) => `  <url>
-    <loc>${esc(SITE + p)}</loc>
+    <loc>${esc(SITE + canon(p))}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>${freq}</changefreq>
     <priority>${pri}</priority>

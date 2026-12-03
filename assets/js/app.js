@@ -122,6 +122,11 @@ function renderTest() {
   const descTag = qs('meta[name="description"]');
   if (descTag) descTag.content = state.test.description;
 
+  // Each ?id= view is a distinct URL; point its canonical at itself so Google
+  // doesn't collapse all eight tests into the bare /test page.
+  const canonicalTag = qs('link[rel="canonical"]');
+  if (canonicalTag) canonicalTag.href = `https://thetestlibrary.app/test?id=${encodeURIComponent(id)}`;
+
   renderPhase();
 }
 

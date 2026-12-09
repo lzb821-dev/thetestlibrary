@@ -1,7 +1,7 @@
 # The Test Library · 建站进度
 
 > 创建时间：2026-11-24 17:23
-> 最近更新：2026-12-09 14:47
+> 最近更新：2026-12-09 15:06
 > 总体进度：9/14 步已完成（64%）
 > 当前步骤：第 12 步「变现申请与收款配置」· 未开始
 
@@ -61,7 +61,6 @@
 
 ## 变更记录
 
-- 2026-11-24 17:40 后续计划第 4 项标记为已完成
 - 2026-11-24 17:40 更新当前焦点与阻塞信息
 - 2026-11-25 09:20 步骤 3「原型与页面结构」，更新关键产出，更新备注
 - 2026-11-25 09:20 步骤 6「代码仓库与部署密钥」，更新关键产出
@@ -111,3 +110,4 @@
 - 2026-12-09 14:44 新增后续计划「观察两页 GSC 收录与排名（telepathy questions / couple telepathy challenge）」
 - 2026-12-09 14:44 更新当前焦点与阻塞信息
 - 2026-12-09 14:47 线上验证通过：两页均 200，title/description/canonical 正确（无 .html），独立 JSON-LD 可解析，sitemap 线上 56 条且 0 个 .html，GitHub commit f0c9a72。git 用 rebase 收敛上次 API 同步造成的分叉后推送成功。注意：curl 模拟浏览器 UA 时新老页均检测不到 cloudflareinsights beacon，疑似边缘注入条件或缓存差异，需用户在真实浏览器确认统计是否仍在记录，非本次改动引入。
+- 2026-12-09 15:06 按 12-09 GSC 分析改高展示零点击页的标题与 meta：test.html 静态 title 从 'The Test' 改为结果承诺式兜底；data.js 给 bird-theory/orange-peel/rage-bait 加 seoTitle/seoDescription；app.js 运行时用 SEO 字段写 title/description/og/twitter；about.html title 改为 'About The Test Library — Who We Are & How We Write Tests'。模拟 DOM 验证四页运行时注入正确、canonical 不变、生成链重跑零断链。未推送，等用户看清单确认。

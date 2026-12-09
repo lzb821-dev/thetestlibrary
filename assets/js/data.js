@@ -44,6 +44,8 @@ const TESTS = [
     category: "Relationship",
     tagline: "Say one sentence. Watch what happens.",
     hook: "The 5-second test taking over TikTok.",
+    seoTitle: "Bird Theory Test: What Your Answer Says About Your Relationship",
+    seoDescription: "Say 'I saw a bird today' and watch what happens. The 5-second TikTok test explained, with what a follow-up question actually means — and what it doesn't.",
     description:
       "Casually tell your partner you saw a bird today. Then stop talking. Whether they ask a follow-up question is supposedly a window into your whole relationship.",
     meta: {
@@ -135,6 +137,8 @@ const TESTS = [
     category: "Relationship",
     tagline: "Ask for the smallest favor. Watch what happens.",
     hook: "Acts of service, stripped down to one orange.",
+    seoTitle: "Orange Peel Theory Test: What Your Response Says About Your Relationship",
+    seoDescription: "Ask your partner to peel an orange for you and watch what they do. The TikTok test explained, with real examples and what the response actually tells you.",
     description:
       "Ask your partner to peel an orange for you — something you could easily do yourself. The orange is not the point. Their response is.",
     meta: {
@@ -226,6 +230,8 @@ const TESTS = [
     category: "Relationship",
     tagline: "Four impossible questions. One very real reaction.",
     hook: "The trend the internet cannot stop arguing about.",
+    seoTitle: "Rage Bait Questions: Can You Keep a Straight Face Through All Four?",
+    seoDescription: "Four ridiculous hypotheticals designed to get a reaction. Try the rage bait questions on your partner, then see what your answer says about how you argue.",
     description:
       "Ask your partner four ridiculous hypotheticals. The point is not the answer — it is the reaction. And the comments section.",
     meta: {

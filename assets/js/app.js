@@ -136,9 +136,21 @@ function renderTest() {
     return;
   }
 
-  document.title = `${state.test.name} — The Test Library`;
+  // SEO fields are optional; fall back to the on-page name/description so
+  // every test still gets a title even if its seo fields aren't written yet.
+  const seoTitle = state.test.seoTitle || `${state.test.name} — The Test Library`;
+  const seoDesc = state.test.seoDescription || state.test.description;
+  document.title = seoTitle;
   const descTag = qs('meta[name="description"]');
-  if (descTag) descTag.content = state.test.description;
+  if (descTag) descTag.content = seoDesc;
+  const ogTitle = qs('meta[property="og:title"]');
+  if (ogTitle) ogTitle.content = seoTitle;
+  const ogDesc = qs('meta[property="og:description"]');
+  if (ogDesc) ogDesc.content = seoDesc;
+  const twTitle = qs('meta[name="twitter:title"]');
+  if (twTitle) twTitle.content = seoTitle;
+  const twDesc = qs('meta[name="twitter:description"]');
+  if (twDesc) twDesc.content = seoDesc;
 
   // Each ?id= view is a distinct URL; point its canonical at itself so Google
   // doesn't collapse all eight tests into the bare /test page.

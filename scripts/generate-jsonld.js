@@ -112,10 +112,22 @@ function schemaFor(relPath) {
     "aura.html": "Aura Score — Read the room",
     "about.html": "About The Test Library",
     "privacy.html": "Privacy Policy",
+    "telepathy-questions.html": "35 Telepathy Questions for Couples",
+    "couple-telepathy-challenge.html": "Couple Telepathy Challenge: Rules & How to Play",
   };
 
   let pageName = titles[name];
   let crumbs = [["Home", "/"], [pageName || name, "/" + name]];
+
+  // Both telepathy guides sit under the telepathy test in the breadcrumb.
+  if (name === "telepathy-questions.html" || name === "couple-telepathy-challenge.html") {
+    crumbs = [
+      ["Home", "/"],
+      ["Tests", "/test.html"],
+      ["The Couple Telepathy Test", "/test.html?id=telepathy"],
+      [pageName, "/" + name],
+    ];
+  }
 
   if (relPath.startsWith("share" + path.sep)) {
     const stem = name.replace(/\.html$/, "");

@@ -1,7 +1,7 @@
 # The Test Library · 建站进度
 
 > 创建时间：2026-11-24 17:23
-> 最近更新：2026-12-03 10:11
+> 最近更新：2026-12-09 14:44
 > 总体进度：9/14 步已完成（64%）
 > 当前步骤：第 12 步「变现申请与收款配置」· 未开始
 
@@ -39,8 +39,8 @@
 
 ## 当前焦点与阻塞
 
-- 正在做：GSC 索引问题已修复上线（canonical+sitemap 规范网址），待用户重新提交 sitemap 验证修复；等 AdSense 窗口
-- 阻塞点：需用户在 GSC 重新提交 sitemap 并验证修复；www/http 变体未做服务器级跳转（靠 canonical 兜底，可选在 CF 后台加 Redirect Rules）；AdSense 待申请
+- 正在做：telepathy 变体页已上线，观察 2-6 周后的 GSC 表现
+- 阻塞点：等 AdSense 窗口；两页需 GSC 重新抓取
 
 ## 后续更新计划
 
@@ -57,13 +57,10 @@
 | 9 | 中 | 题库扩容到 8-10 个测试 + JSON-LD 结构化数据 |  | 已完成 |
 | 10 | 高 | Reddit/TikTok 冷启动首批发帖 |  | 待办 |
 | 11 | 中 | Bing Webmaster Tools 从 GSC 导入并确认 sitemap 收录 |  | 待办 |
+| 12 | 中 | 观察两页 GSC 收录与排名（telepathy questions / couple telepathy challenge） |  | 待办 |
 
 ## 变更记录
 
-- 2026-11-24 17:24 更新当前焦点与阻塞信息
-- 2026-11-24 17:39 步骤 3「原型与页面结构」，更新关键产出，更新备注
-- 2026-11-24 17:40 步骤 6「代码仓库与部署密钥」，更新关键产出
-- 2026-11-24 17:40 步骤 7「部署上线与域名绑定」，更新关键产出，更新备注
 - 2026-11-24 17:40 步骤 9「图标、PWA 与社交素材」，更新关键产出
 - 2026-11-24 17:40 后续计划第 4 项标记为已完成
 - 2026-11-24 17:40 更新当前焦点与阻塞信息
@@ -110,3 +107,7 @@
 - 2026-12-03 09:57 更新当前焦点与阻塞信息
 - 2026-12-03 10:11 GSC 索引问题修复上线验证通过：sitemap 54 条全为无 .html 规范网址；46 页 canonical + og:url 已生效；分享页 canonical 正确；.html 版仍 307 到无后缀（正常）。关键教训：Cloudflare _redirects 不接受绝对 URL（错误 100324），会导致整个构建失败；host/scheme 规范化需改用 Cloudflare 后台 Redirect Rules 或靠 canonical 解决。用户需去 GSC 重新提交 sitemap 并点『验证修复』。
 - 2026-12-03 10:11 更新当前焦点与阻塞信息
+- 2026-12-03 11:09 把本站 GSC 未索引根因（四变体全返200+全站无canonical+sitemap写.html+307误判+分享页生成器覆盖修复+动态查询页canonical collapse+_redirects绝对URL致构建失败）沉淀进 build-progress-tracker 技能的 references/seo-indexing-pitfalls.md 问题七，后续建站上线自检直接套用
+- 2026-12-09 14:43 根据 12-09 GSC 搜索表现分析，放大唯一有转化证明的 telepathy 主题：新建 couple-telepathy-challenge.html（玩法规则/计分/拍摄/变体，1071 词）与 telepathy-questions.html（35 道分类题库，837 词），覆盖 A 簇挑战意图 16 展示零点击、B 簇题目意图 11 展示。首页 More from telepathy 区块 + 测评页底部相关链接互导；sitemap 54→56 条；两页独立 canonical/JSON-LD；生成链按 README 顺序重跑验证通过，内链零断链。
+- 2026-12-09 14:44 新增后续计划「观察两页 GSC 收录与排名（telepathy questions / couple telepathy challenge）」
+- 2026-12-09 14:44 更新当前焦点与阻塞信息

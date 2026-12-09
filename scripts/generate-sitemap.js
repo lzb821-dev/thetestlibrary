@@ -39,6 +39,11 @@ urls.push(["/aura.html", "daily", "0.9"]);
 urls.push(["/about.html", "monthly", "0.4"]);
 urls.push(["/privacy.html", "yearly", "0.2"]);
 
+// Telepathy intent pages: question bank + challenge rules. Both answer
+// queries the single test page can't serve, so they get their own URLs.
+urls.push(["/telepathy-questions.html", "monthly", "0.7"]);
+urls.push(["/couple-telepathy-challenge.html", "monthly", "0.7"]);
+
 // Test detail pages (query-string views of test.html)
 for (const t of TESTS) {
   urls.push([`/test.html?id=${encodeURIComponent(t.id)}`, "weekly", "0.8"]);

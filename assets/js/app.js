@@ -69,6 +69,24 @@ function renderHome() {
         ${TESTS.map(renderCard).join("")}
       </div>
     </section>
+    <section class="section" id="telepathy-more">
+      <div class="section-head">
+        <h2>More from telepathy</h2>
+        <span>Question bank &amp; rules</span>
+      </div>
+      <div class="test-list">
+        <a class="test-card" href="telepathy-questions.html">
+          <div class="card-top"><span class="chip">QUESTION BANK</span><span class="chip hot">35 questions</span></div>
+          <div class="card-title">35 Telepathy Questions for Couples</div>
+          <div class="card-tagline">Specific questions you can ask tonight — no "favourite colour" filler.</div>
+        </a>
+        <a class="test-card" href="couple-telepathy-challenge.html">
+          <div class="card-top"><span class="chip">HOW TO PLAY</span><span class="chip hot">3 minutes</span></div>
+          <div class="card-title">The Couple Telepathy Challenge</div>
+          <div class="card-tagline">Rules, scoring, variations and how to film it without scripting the answers.</div>
+        </a>
+      </div>
+    </section>
   `;
 }
 
@@ -156,6 +174,7 @@ function renderPhase() {
   if (state.phase === "mission") html += renderMission(test);
   if (state.phase === "reactions") html += renderReactions(test);
   if (state.phase === "result") html += renderResult(test);
+  if (test.id === "telepathy") html += renderTelepathyMore();
 
   root.innerHTML = html;
   bindPhaseEvents();
@@ -197,6 +216,16 @@ function renderReactions(test) {
       `).join("")}
     </div>
     <button class="btn btn-ghost" id="backMission">← Back to instructions</button>
+  `;
+}
+
+function renderTelepathyMore() {
+  return `
+    <div class="origin" style="margin-top:34px">
+      <h3>Go deeper on telepathy</h3>
+      <p><a href="telepathy-questions.html">35 telepathy questions for couples</a> — a question bank sorted by snacks, films, travel and habits.</p>
+      <p><a href="couple-telepathy-challenge.html">How to play the couple telepathy challenge</a> — the rules, scoring, filming tips and four variations.</p>
+    </div>
   `;
 }
 

@@ -124,7 +124,7 @@ function schemaFor(relPath) {
     crumbs = [
       ["Home", "/"],
       ["Tests", "/test.html"],
-      ["The Couple Telepathy Test", "/test.html?id=telepathy"],
+      ["The Couple Telepathy Test", "/test?id=telepathy"],
       [pageName, "/" + name],
     ];
   }

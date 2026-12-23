@@ -51,12 +51,12 @@ Cloudflare Single Redirects 创建规则时默认选 **Wildcard pattern**，不�
 | Rule name | `Canonical www to apex` |
 | If incoming requests match… | `Wildcard pattern`（保持默认） |
 | Request URL | `https://www.thetestlibrary.app/*` |
-| Target URL | `https://thetestlibrary.app/$1` |
+| Target URL | `https://thetestlibrary.app/${1}` |
 | Status code | `301 - Permanent Redirect` |
 | Preserve query string | **勾选（必须，否则 `?id=` 丢失）** |
 | Place at | `First` |
 
-`$1` 对应 `*` 捕获的路径。此规则只匹配 `https://www...`，所以 `http://www...` 会先经 HTTP→HTTPS 模板再到此规则，产生两跳但最终收敛；介意的话改用下面的 Custom filter expression 不分 scheme 一次到位。
+`${1}` 对应 `*` 捕获的路径。**注意 Cloudflare 新版 wildcard_replace 语法要求带花括号 `${1}`，写 `$1` 会报 `Invalid replacement: Expected '{' but got '1'` 导致 Rule validation failed。**此规则只匹配 `https://www...`，所以 `http://www...` 会先经 HTTP→HTTPS 模板再到此规则，产生两跳但最终收敛；介意的话改用下面的 Custom filter expression 不分 scheme 一次到位。
 
 ## 实际采用的配置（2026-12-23 已验证前半段）
 

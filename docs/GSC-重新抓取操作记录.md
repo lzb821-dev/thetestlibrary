@@ -66,3 +66,13 @@
 6. 移动端（327 展示 0 点击）与美国（118 展示、排名 10.78、0 点击）是否改善
 
 若四项标题改动生效且 CTR 上升，说明「结果承诺式标题」对主题词有效，可把同样写法用于首页和其他页面；若标题一直不更新，说明 Google 稳定抓静态 HTML，需评估预渲染方案。
+
+## 2026-12-23 追加：软 404 与已抓取未索引
+
+- GSC 报告「软 404」（首次 12/8）与「已抓取 - 尚未编入索引」（1 页，示例 `https://thetestlibrary.app/test.html`，上次抓取 11/26）。
+- 根因：`/test` 无 `?id=` 时返回 200 + "Test not found."，而 sitemap 里提交了 `/test`。已把 `renderTest()` 的无参数分支改成真实测试目录页（8 个测试卡片 + duo/aura 入口 + 独立 title/description/canonical），线上已生效（commit dfd0fc1）。
+- 追加两个 URL 到重新抓取清单：
+  - `https://thetestlibrary.app/test` → 请求编入索引 + 验证修正情况
+  - `https://thetestlibrary.app/test.html` → 请求编入索引（让 Google 重新抓旧 URL，看到 307 → `/test` → 目录页）
+- 同时请从「软 404」导出具体 URL 明细，确认是否只有 `/test` 这一组变体；若有其他 URL 需另行排查。
+- 配套完成：Cloudflare Redirect Rules 已配齐 www → 非 www 301（详见 `Cloudflare-域名301配置.md`），四种域名组合均收敛到 `https://thetestlibrary.app`。

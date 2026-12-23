@@ -42,6 +42,38 @@ Line 3: Only relative URLs are allowed. [code: 100324]
 
 这条规则只在不规范时命中，规范地址（`https` + `thetestlibrary.app`）不命中，不会形成跳转循环。
 
+## 实际采用的配置（2026-12-23 已验证前半段）
+
+用户如果使用 Cloudflare 自带的 `Redirect from HTTP to HTTPS [Template]`（URI Full，Enabled），它已经处理 `http` → `https` 且保留 query string。实测确认：
+
+```txt
+http://thetestlibrary.app/test?id=telepathy
+  → 301 https://thetestlibrary.app/test?id=telepathy   ✅
+http://www.thetestlibrary.app/test?id=telepathy
+  → 301 https://www.thetestlibrary.app/test?id=telepathy  ⚠️ 仍带 www
+https://www.thetestlibrary.app/test?id=telepathy
+  → 200  ❌ 尚未跳转
+```
+
+因此只需**再补一条**处理 `www`：
+
+| 字段 | 填写内容 |
+|---|---|
+| Rule name | `Canonical www to apex` |
+| Expression | `http.host eq "www.thetestlibrary.app"` |
+| Action | `Redirect` / `301` / `Dynamic` |
+| URL / Expression | `concat("https://thetestlibrary.app", http.request.uri.path)` |
+| Preserve query string | 开启 |
+
+并用左侧拖动把手把这条**排到 Order 1**（在 HTTP→HTTPS 模板前），避免 `http://www` 产生二次跳转。两条规则配合后的预期：
+
+| 请求 | 命中规则 | 结果 |
+|---|---|---|
+| `http://www.thetestlibrary.app/...` | `Canonical www to apex` | 301 → `https://thetestlibrary.app/...` |
+| `http://thetestlibrary.app/...` | HTTP→HTTPS 模板 | 301 → `https://thetestlibrary.app/...` |
+| `https://www.thetestlibrary.app/...` | `Canonical www to apex` | 301 → `https://thetestlibrary.app/...` |
+| `https://thetestlibrary.app/...` | 无 | 200 |
+
 ## 备选做法：两步分开配
 
 如果 Dynamic 表达式不好填，可以拆开：

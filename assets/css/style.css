@@ -779,6 +779,67 @@ body {
 .footer-links a:hover { color: var(--accent); }
 .footer-links span { color: var(--text-3); }
 
+/* ---------- Doc page CTA ---------- */
+
+.doc-cta {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin: 24px 0 26px;
+}
+.doc-cta-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.doc-cta h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.doc-cta p {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.doc-cta .btn { min-height: 48px; }
+.doc-cta-note {
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: center;
+  margin-top: 10px;
+}
+.doc-cta-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 18px 0 22px;
+}
+.doc-cta-inline span {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.doc-cta-inline .btn {
+  width: auto;
+  min-height: 42px;
+  padding: 10px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
 @media (min-width: 600px) {
   .action-stack { grid-template-columns: 1fr 1fr; }
   .option-list { grid-template-columns: 1fr 1fr; }

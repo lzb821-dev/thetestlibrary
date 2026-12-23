@@ -1,7 +1,7 @@
 # The Test Library · 建站进度
 
 > 创建时间：2026-11-24 17:23
-> 最近更新：2026-12-09 15:06
+> 最近更新：2026-12-23 11:39
 > 总体进度：9/14 步已完成（64%）
 > 当前步骤：第 12 步「变现申请与收款配置」· 未开始
 
@@ -61,8 +61,6 @@
 
 ## 变更记录
 
-- 2026-11-24 17:40 更新当前焦点与阻塞信息
-- 2026-11-25 09:20 步骤 3「原型与页面结构」，更新关键产出，更新备注
 - 2026-11-25 09:20 步骤 6「代码仓库与部署密钥」，更新关键产出
 - 2026-11-25 09:20 步骤 7「部署上线与域名绑定」，更新关键产出
 - 2026-11-25 09:20 步骤 9「图标、PWA 与社交素材」，更新关键产出
@@ -111,3 +109,5 @@
 - 2026-12-09 14:44 更新当前焦点与阻塞信息
 - 2026-12-09 14:47 线上验证通过：两页均 200，title/description/canonical 正确（无 .html），独立 JSON-LD 可解析，sitemap 线上 56 条且 0 个 .html，GitHub commit f0c9a72。git 用 rebase 收敛上次 API 同步造成的分叉后推送成功。注意：curl 模拟浏览器 UA 时新老页均检测不到 cloudflareinsights beacon，疑似边缘注入条件或缓存差异，需用户在真实浏览器确认统计是否仍在记录，非本次改动引入。
 - 2026-12-09 15:06 按 12-09 GSC 分析改高展示零点击页的标题与 meta：test.html 静态 title 从 'The Test' 改为结果承诺式兜底；data.js 给 bird-theory/orange-peel/rage-bait 加 seoTitle/seoDescription；app.js 运行时用 SEO 字段写 title/description/og/twitter；about.html title 改为 'About The Test Library — Who We Are & How We Write Tests'。模拟 DOM 验证四页运行时注入正确、canonical 不变、生成链重跑零断链。未推送，等用户看清单确认。
+- 2026-12-09 15:32 整理 12-09 GSC 操作与决策记录到 docs/GSC-重新抓取操作记录.md：6 个 URL（4 个改标题页 + 2 个 telepathy 新页）用网址检查-请求编入索引提交，附预期时间线与下周观察清单；同时记录 12-01 峰值=品牌词曝光不做承接页、首页标题本周不改避免归因混淆、暂不加新内容先让现有页跑数据的判断。
+- 2026-12-23 11:39 12-23 GSC 新数据后执行两项修复：①两个 telepathy 新页加强测试入口，加顶部 CTA 卡片与中部紧凑 CTA（.doc-cta/.doc-cta-inline 样式），全部指向规范地址 test?id=telepathy，JSON-LD 面包屑与生成器同步去掉 .html；②域名 301 因无 Cloudflare API 凭据且 _redirects 禁绝对 URL，写成 docs/Cloudflare-域名301配置.md 供后台手动配置（Redirect Rules 一条规则，保留 query string）。另归档 docs/GSC-重新抓取操作记录.md。

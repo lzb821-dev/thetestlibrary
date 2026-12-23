@@ -100,6 +100,21 @@ https://www.thetestlibrary.app/test?id=telepathy
    - Action: `Redirect` / `301` / `Dynamic`
    - URL: `concat("https://thetestlibrary.app", http.request.uri.path)`，Preserve query string 开启
 
+## 验证结果（2026-12-23 已通过）
+
+线上已部署两条规则（Order 1 `Redirect from HTTP to HTTPS [Template]`、Order 2 `Canonical www to apex`，均 Enabled）。实测：
+
+```txt
+http://thetestlibrary.app/test?id=telepathy     → 301 https://thetestlibrary.app/test?id=telepathy
+http://www.thetestlibrary.app/test?id=telepathy → 301 https://www.thetestlibrary.app/test?id=telepathy
+https://www.thetestlibrary.app/test?id=telepathy → 301 https://thetestlibrary.app/test?id=telepathy
+https://thetestlibrary.app/test?id=telepathy    → 200
+```
+
+- `curl -L` 跟随：`http://www...` → `https://thetestlibrary.app/test?id=telepathy`（2 跳，参数完整）；`https://www...` → 规范地址（1 跳）
+- `http://www` 之所以两跳，是因为 wildcard 规则写死了 `https://www...`，不命中 `http://www`；介意的话改用 Custom filter expression `http.host eq "www.thetestlibrary.app"`，可不分 scheme 一次到位，但目前两跳对收录无影响
+- 线上 sitemap 56 条、canonical 抽样均为 `https://thetestlibrary.app/...` 规范地址，未受影响
+
 ## 配置后验证（必做）
 
 ```bash

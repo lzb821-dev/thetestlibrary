@@ -92,7 +92,7 @@ function renderHome() {
 
 function renderCard(test) {
   return `
-    <a class="test-card" href="test.html?id=${encodeURIComponent(test.id)}">
+    <a class="test-card" href="test?id=${encodeURIComponent(test.id)}">
       <div class="card-top">
         <span class="chip">${esc(test.category)}</span>
         <span class="chip hot">${esc(test.meta.views)}</span>
@@ -126,12 +126,42 @@ function renderTest() {
   state.test = getTest(id);
   state.from = getParam("from") || "";
 
+  // /test with no ?id= is a real directory page, not a "not found" stub.
+  // Serving 200 + "Test not found." triggered GSC Soft 404 on this URL.
   if (!state.test) {
+    document.title = "Real-Life Relationship Tests: Say the Line, Watch the Reaction | The Test Library";
+    const descTag = qs('meta[name="description"]');
+    if (descTag) descTag.content = "Browse every real-life relationship test on The Test Library. Pick one, run it in real life, record what happened, and get a verdict you can share.";
+    const canonicalTag = qs('link[rel="canonical"]');
+    if (canonicalTag) canonicalTag.href = "https://thetestlibrary.app/test";
     root.innerHTML = `
-      <section class="hero">
-        <h1>Test not found.</h1>
-        <p>That test doesn't exist — maybe it was renamed.</p>
-        <p style="margin-top:20px"><a class="btn btn-primary" href="index.html">Browse all tests</a></p>
+      <section class="test-hero">
+        <div class="eyebrow">THE TEST LIBRARY</div>
+        <h1>All the tests, in one place.</h1>
+        <p class="description">Pick a test, run it with someone in real life, and record what happened. Every test is free, takes under five minutes, and gives you a verdict you can share.</p>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <h2>Pick a test</h2>
+          <span>${TESTS.length} available</span>
+        </div>
+        <div class="test-list">
+          ${TESTS.map(renderCard).join("")}
+        </div>
+      </section>
+      <section class="section duo-feature-wrap">
+        <a class="duo-feature" href="duo.html">
+          <div class="card-top"><span class="chip">NEW · TWO PLAYERS</span><span class="chip hot">Green or Red</span></div>
+          <div class="card-title">Do you actually know them?</div>
+          <div class="card-tagline">Two phones. Six questions. One verdict — unlocked only when both of you have played.</div>
+          <div class="duo-feature-cta">Start a two-player test →</div>
+        </a>
+        <a class="duo-feature aura-feature" href="aura.html">
+          <div class="card-top"><span class="chip">DAILY · ONE PLAYER</span><span class="chip hot">Aura Score</span></div>
+          <div class="card-title">Read the room. Rate the vibe.</div>
+          <div class="card-tagline">One real-life scenario a day. Guess if it gains or drains aura, then see the internet's score.</div>
+          <div class="duo-feature-cta">Check today's aura →</div>
+        </a>
       </section>`;
     return;
   }

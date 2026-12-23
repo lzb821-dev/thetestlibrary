@@ -42,6 +42,22 @@ Line 3: Only relative URLs are allowed. [code: 100324]
 
 这条规则只在不规范时命中，规范地址（`https` + `thetestlibrary.app`）不命中，不会形成跳转循环。
 
+## 最简填法：Wildcard pattern 表单
+
+Cloudflare Single Redirects 创建规则时默认选 **Wildcard pattern**，不用写表达式，直接填：
+
+| 字段 | 填写内容 |
+|---|---|
+| Rule name | `Canonical www to apex` |
+| If incoming requests match… | `Wildcard pattern`（保持默认） |
+| Request URL | `https://www.thetestlibrary.app/*` |
+| Target URL | `https://thetestlibrary.app/$1` |
+| Status code | `301 - Permanent Redirect` |
+| Preserve query string | **勾选（必须，否则 `?id=` 丢失）** |
+| Place at | `First` |
+
+`$1` 对应 `*` 捕获的路径。此规则只匹配 `https://www...`，所以 `http://www...` 会先经 HTTP→HTTPS 模板再到此规则，产生两跳但最终收敛；介意的话改用下面的 Custom filter expression 不分 scheme 一次到位。
+
 ## 实际采用的配置（2026-12-23 已验证前半段）
 
 用户如果使用 Cloudflare 自带的 `Redirect from HTTP to HTTPS [Template]`（URI Full，Enabled），它已经处理 `http` → `https` 且保留 query string。实测确认：
